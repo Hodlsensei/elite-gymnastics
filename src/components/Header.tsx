@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Phone, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import BookingModal from "@/components/BookingModal";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -14,6 +15,7 @@ const navLinks = [
 
 const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
   const location = useLocation();
 
   return (
@@ -50,12 +52,12 @@ const Header = () => {
                 {link.label}
               </Link>
             ))}
-            <Link
-              to="/contact"
+            <button
+              onClick={() => setBookingOpen(true)}
               className="ml-3 px-5 py-2 bg-gold text-primary font-semibold text-sm rounded-md hover:bg-gold-light transition-colors shadow-gold"
             >
               Book a Free Trial
-            </Link>
+            </button>
           </nav>
 
           {/* Mobile toggle */}
@@ -99,6 +101,7 @@ const Header = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      <BookingModal open={bookingOpen} onOpenChange={setBookingOpen} />
     </header>
   );
 };

@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Trophy, Users, Star, Clock, ChevronRight, Quote } from "lucide-react";
 import { Section, SectionTitle } from "@/components/SectionComponents";
+import BookingModal from "@/components/BookingModal";
 import heroImage from "@/assets/hero-gymnastics.jpg";
 
 const highlights = [
@@ -26,8 +28,10 @@ const programs = [
 ];
 
 const Index = () => {
+  const [bookingOpen, setBookingOpen] = useState(false);
   return (
     <>
+      <BookingModal open={bookingOpen} onOpenChange={setBookingOpen} />
       {/* Hero */}
       <section className="relative min-h-[90vh] flex items-center">
         <div className="absolute inset-0">
@@ -52,12 +56,12 @@ const Index = () => {
               World-class training for all ages and skill levels. Build strength, confidence, and excellence with our expert coaching team.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link
-                to="/contact"
+              <button
+                onClick={() => setBookingOpen(true)}
                 className="px-8 py-3.5 bg-gold text-primary font-bold rounded-md hover:bg-gold-light transition-colors shadow-gold text-sm"
               >
                 Book a Free Trial
-              </Link>
+              </button>
               <Link
                 to="/programs"
                 className="px-8 py-3.5 border-2 border-primary-foreground/30 text-primary-foreground font-bold rounded-md hover:bg-primary-foreground/10 transition-colors text-sm"
@@ -208,12 +212,12 @@ const Index = () => {
             Join hundreds of families who trust Elite Gymnastics. Book your free trial class today!
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              to="/contact"
+            <button
+              onClick={() => setBookingOpen(true)}
               className="px-8 py-3.5 bg-primary text-primary-foreground font-bold rounded-md hover:bg-navy-light transition-colors text-sm"
             >
               Book a Free Trial
-            </Link>
+            </button>
             <a
               href="tel:+5511987654321"
               className="px-8 py-3.5 border-2 border-primary text-primary font-bold rounded-md hover:bg-primary/10 transition-colors text-sm"
